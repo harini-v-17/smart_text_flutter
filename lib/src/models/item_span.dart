@@ -45,14 +45,15 @@ class ItemSpan {
       'ItemSpan(text: $text, rawValue: $rawValue, type: $type)';
 
   @override
-  bool operator ==(covariant ItemSpan other) {
+  bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other.text == text &&
+    return other is ItemSpan &&
+        other.text == text &&
         other.type == type &&
         other.rawValue == rawValue;
   }
 
   @override
-  int get hashCode => text.hashCode ^ type.hashCode;
+  int get hashCode => text.hashCode ^ type.hashCode ^ rawValue.hashCode;
 }
